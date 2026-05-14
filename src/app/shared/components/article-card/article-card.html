@@ -1,0 +1,79 @@
+<article class="max-w-2xl py-10 border-b border-slate-200 cursor-pointer group animate-in fade-in slide-in-from-bottom-6 duration-700">
+  <div class="flex flex-col-reverse md:flex-row gap-6 items-start">
+    
+    <div class="flex-1 min-w-0">
+
+      <div class="flex items-center gap-2 mb-4">
+        <div class="relative">
+          <img [src]="article.author.image" [alt]="article.author.username" 
+               class="w-6 h-6 object-cover bg-slate-100">
+        </div>
+        <span class="text-sm font-bold text-slate-900 hover:underline decoration-slate-300 underline-offset-4">{{ article.author.username }}</span>
+        <span class="text-xs text-slate-400 font-medium">·</span>
+        <span class="text-xs text-slate-400 font-medium">{{ article.createdAt | date:'MMM d, y' }}</span>
+      </div>
+
+      <div [routerLink]="['/dashboard/article', article.slug]" class="space-y-2 group/content">
+        <h2 class="text-xl md:text-2xl font-bold text-slate-900 leading-tight group-hover/content:text-indigo-600 transition-colors line-clamp-2 decoration-indigo-100 group-hover/content:underline underline-offset-8">
+          {{ article.title }}
+        </h2>
+        <p class="text-sm md:text-base text-slate-500 leading-relaxed line-clamp-2 font-inter mt-3">
+          {{ article.description }}
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between mt-8">
+        <div class="flex items-center gap-4">
+           @if (article.tagList.length > 0) {
+             <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full uppercase tracking-wider">
+               {{ article.tagList[0] }}
+             </span>
+           }
+           <div class="flex items-center gap-4 text-xs text-slate-400 font-semibold">
+             <div class="flex items-center gap-1.5 hover:text-red-500 transition-colors">
+               <svg lucideHeart [size]="14" [class.fill-red-500]="isFavorited()" [class.text-red-500]="isFavorited()"></svg>
+               <span>{{ article.favoritesCount }}</span>
+             </div>
+             <div class="flex items-center gap-1.5 hover:text-indigo-600 transition-colors">
+               <svg lucideMessageCircleMore [size]="14"></svg>
+               <span>{{ article.comments?.length || 0 }}</span>
+             </div>
+           </div>
+        </div>
+
+        <div class="flex items-center gap-1" (click)="$event.stopPropagation()">
+           @if(article.author.username === authstate().user?.username){
+             <button [routerLink]="['/dashboard/edit', article.slug]" 
+                     class="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-50 rounded-full transition-all active:scale-90"
+                     title="Edit article">
+               <svg lucidePen [size]="16"></svg>
+             </button>
+             <button (click)="onDelete()" 
+                     class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-full transition-all active:scale-90"
+                     title="Delete article">
+               <svg lucideTrash2 [size]="16"></svg>
+             </button>
+           }
+           <button (click)="toggleFavorite()" 
+                   class="p-2 transition-all rounded-full hover:bg-slate-50 active:scale-90"
+                   [class.text-red-500]="isFavorited()"
+                   [class.text-slate-400]="!isFavorited()"
+                   title="Favorite article">
+             <svg lucideHeart [size]="20" [class.fill-current]="isFavorited()"></svg>
+           </button>
+           <button class="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-50 rounded-full transition-all active:scale-90">
+             <svg lucideMoreHorizontal [size]="20"></svg>
+           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thumbnail -->
+    <div class="relative w-full md:w-28 h-40 md:h-28 flex-shrink-0 mt-8">
+      <img [src]="'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&h=400&fit=crop'" 
+           [alt]="article.title" 
+           class="w-full h-full object-cover bg-slate-50">
+    </div>
+
+  </div>
+</article>

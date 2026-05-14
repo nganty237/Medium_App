@@ -1,0 +1,50 @@
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-300 py-4">
+            @if (!authState().user) {
+                <nav class="w-full flex items-center justify-between">
+                    <div class="lg:ml-18">
+                        <a routerLink="/" class="text-2xl lg:ml-25 font-bold font-outfit tracking-tighter text-slate-900 group">
+                            InkFlow<span class="text-indigo-600 group-hover:animate-pulse">.</span>
+                        </a>
+                    </div>
+                    <div class="lg:mr-50 flex items-center justify-between">
+                        <a [routerLink]="['/',{outlets:{modal:['auth','register']}}]"
+                        class="px-4 py-2 lg:mr-7 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors flex items-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                            <span>Start writing</span>
+                        </a>
+                        <a [routerLink]="['/',{outlets:{modal:['auth','signIn']}}]"
+                        class="text-sm lg:mr-10 font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer">
+                            Sign in
+                        </a>
+                        <button [routerLink]="['/',{outlets:{modal:['auth','register']}}]"
+                            class="px-6 py-2 bg-slate-900 text-white text-sm font-semibold hover:bg-indigo-600 shadow-lg shadow-slate-200 hover:shadow-indigo-100 transition-all duration-300 transform active:scale-95 cursor-pointer">
+                            Get started
+                        </button>
+                    </div>
+                </nav>
+            } @else {
+                <nav class="w-full flex lg:mx-auto items-center justify-between">
+                    <div class="lg:ml-5">
+                        <a routerLink="/" class="text-2xl lg:ml-5 font-bold font-outfit tracking-tighter text-slate-900 group">
+                            InkFlow<span class="text-indigo-600 group-hover:animate-pulse">.</span>
+                        </a>
+                    </div>
+                    <div class="flex lg:mr-20 items-center space-x-4 animate-in fade-in slide-in-from-right-4 duration-500">
+                        <a routerLink="/dashboard/create"
+                        class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors flex items-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                            <span>Write</span>
+                        </a>
+                        <div class="w-10 h-10 cursor-pointer rounded-full bg-slate-900 flex items-center justify-center text-white font-bold shadow-md">
+                            {{ authState().user.username[0] | uppercase }}
+                        </div>
+                    </div>
+                </nav>
+            }
+</header>

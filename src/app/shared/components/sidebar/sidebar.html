@@ -1,0 +1,52 @@
+<nav class="flex flex-col h-full justify-between py-2">
+
+  <div class="flex flex-col space-y-1">
+
+    <a routerLink="/dashboard/home"
+       routerLinkActive="font-semibold text-gray-900"
+       [routerLinkActiveOptions]="{exact: true}"
+       class="flex items-center gap-3 px-3 py-2.5 text-base text-gray-600 rounded-lg hover:bg-gray-100 hover:text-gray-900 transition-colors group">
+      <svg lucideHome class="w-5 h-5 flex-shrink-0"></svg>
+      <span>Home</span>
+    </a>
+
+    <a routerLink="/dashboard/my-articles"
+       routerLinkActive="font-semibold text-gray-900"
+       class="flex items-center gap-3 px-3 py-2.5 text-base text-gray-600 rounded-lg hover:bg-gray-100 hover:text-gray-900 transition-colors group">
+      <svg lucideFileText class="w-5 h-5 flex-shrink-0"></svg>
+      <span>My Articles</span>
+    </a>
+
+    <a routerLink="/dashboard/favorites"
+       routerLinkActive="font-semibold text-gray-900"
+       class="flex items-center gap-3 px-3 py-2.5 text-base text-gray-600 rounded-lg hover:bg-gray-100 hover:text-gray-900 transition-colors group">
+      <svg lucideUser class="w-5 h-5 flex-shrink-0"></svg>
+      <span>Profile</span>
+    </a>
+
+    <a routerLink="/dashboard/settings"
+       routerLinkActive="font-semibold text-gray-900"
+       class="flex items-center gap-3 px-3 py-2.5 text-base text-gray-600 rounded-lg hover:bg-gray-100 hover:text-gray-900 transition-colors group">
+      <svg lucideSettings class="w-5 h-5 flex-shrink-0"></svg>
+      <span>Settings</span>
+    </a>
+
+  </div>
+
+  <div class="border-t border-gray-100 pt-4 mt-4">
+    @if (authState().user) {
+      <div class="flex items-center gap-3 px-3 py-2 mb-2">
+        <div class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+          {{ authState().user.username[0] | uppercase }}
+        </div>
+        <span class="text-sm font-medium text-gray-800 truncate">{{ authState().user.username }}</span>
+      </div>
+    }
+    <button (click)="logout()"
+      class="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-500 rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors">
+      <svg lucideLogOut class="w-5 h-5 flex-shrink-0"></svg>
+      <span>Sign out</span>
+    </button>
+  </div>
+
+</nav>

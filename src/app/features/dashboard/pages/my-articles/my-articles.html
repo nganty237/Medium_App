@@ -1,0 +1,54 @@
+<div class="flex flex-col lg:flex-row gap-8 w-full">
+
+  <div class="flex-1 max-w-3xl min-w-0">
+    <div class="mb-8 border-b border-slate-200 pb-4">
+      <h1 class="text-3xl font-bold font-outfit text-slate-900 tracking-tight">My Articles</h1>
+      <p class="mt-2 text-slate-500 font-inter">All the articles you've published.</p>
+    </div>
+
+    @if (authState().user) {
+      <app-articles-list [author]="authState().user?.username"></app-articles-list>
+    }
+  </div>
+
+  <aside class="w-full lg:w-80 flex-shrink-0">
+    <div class="sticky top-24 space-y-6">
+
+      <div class="bg-white border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center text-white font-bold text-2xl shadow-md">
+            {{ authState().user?.username?.[0] || 'A' | uppercase }}
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg">{{ authState().user?.username }}</h3>
+            <p class="text-sm text-slate-500">{{ authState().user?.email }}</p>
+          </div>
+        </div>
+        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+          Active author on MediumClone. You can manage your articles from this space.
+        </p>
+        <a routerLink="/dashboard/create" class="block w-full py-2.5 px-4 bg-slate-900 hover:bg-indigo-600 text-white text-center font-medium transition-colors shadow-sm">
+          Write a new article
+        </a>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 p-6">
+        <h4 class="font-bold text-slate-900 mb-4 font-outfit">Quick Links</h4>
+        <ul class="space-y-3">
+          <li>
+            <a routerLink="/dashboard/favorites" class="text-slate-600 hover:text-indigo-600 flex items-center gap-2 transition-colors font-medium">
+              <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+              My favorites
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard/settings" class="text-slate-600 hover:text-indigo-600 flex items-center gap-2 transition-colors font-medium">
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+              Profile settings
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</div>

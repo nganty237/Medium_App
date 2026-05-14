@@ -3,8 +3,16 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "baseUrl": "./",
+    "paths": {
+      "@app/core": ["src/app/core/index.ts"],
+      "@app/shared": ["src/app/shared/index.ts"],
+      "@app/auth": ["src/app/features/auth/index.ts"],
+      "@app/dashboard": ["src/app/features/dashboard/index.ts"],
+      "@app/landing": ["src/app/features/landing/index.ts"]
+    },
     "outDir": "./out-tsc/app",
-    "types": [
+    "types": [ 
       "node"
     ]
   },
